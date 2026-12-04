@@ -17,7 +17,7 @@ if _REPO_ROOT not in sys.path:
 import streamlit as st  # noqa: E402
 
 from agentforge.services.runner import DEMO_QUESTION  # noqa: E402
-from agentforge.web.logic import (
+from agentforge.web.logic import (  # noqa: E402
     ALLOWED_MODELS,
     DEFAULT_DEPTH,
     DEFAULT_MODEL,
