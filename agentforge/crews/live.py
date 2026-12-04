@@ -49,12 +49,16 @@ class LiveExecutor:
         # see each other's keys. Verified: a bogus key is rejected by the provider, not ignored.
         # is_litellm=True forces the LiteLLM route. Without it, CrewAI 1.15 sends "mistral/..."
         # through its native-provider layer, which resolves the wrong provider (verified in this repo).
+        # Gemini uses CrewAI's native Google GenAI client, which takes the key explicitly. On a
+        # hosted Python 3.14 host, LiteLLM's Gemini route ignored the per-call key and failed with
+        # "Missing Gemini API key". Other providers keep the LiteLLM route.
         llm_kwargs = {
             "model": settings.llm_identifier,
-            "is_litellm": True,
             "temperature": LLM_TEMPERATURE,
             "timeout": LLM_TIMEOUT_SECONDS,
         }
+        if settings.provider != "gemini":
+            llm_kwargs["is_litellm"] = True
         if settings.llm_api_key:
             llm_kwargs["api_key"] = settings.llm_api_key
         self._llm = LLM(**llm_kwargs)
