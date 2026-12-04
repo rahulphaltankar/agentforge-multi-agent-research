@@ -58,6 +58,7 @@ def build_parser() -> argparse.ArgumentParser:
     demo.add_argument("--output", type=Path, default=None, help="output directory")
 
     sub.add_parser("doctor", help="check the environment without revealing secret values")
+    sub.add_parser("web", help="start the web app; open the address it prints in your browser")
     return parser
 
 
@@ -67,6 +68,23 @@ def main(argv: list[str] | None = None) -> int:
     settings = load_settings()
 
     try:
+        if args.command == "web":
+            import subprocess
+
+            app_path = Path(__file__).parent / "web" / "app.py"
+            print("Starting AgentForge web app. Open the address shown below in your browser.")
+            return subprocess.call(
+                [
+                    sys.executable,
+                    "-m",
+                    "streamlit",
+                    "run",
+                    str(app_path),
+                    "--server.headless=true",
+                    "--browser.gatherUsageStats=false",
+                ]
+            )
+
         if args.command == "doctor":
             lines, ok = run_doctor(settings)
             print("\n".join(lines))

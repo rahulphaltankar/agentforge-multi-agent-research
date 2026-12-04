@@ -45,15 +45,19 @@ class LiveExecutor:
         self.ledger = SourceLedger()
         # Built only when a key exists. Planning and reviewing need no search; research requires it.
         self._search = SerperClient(settings.serper_api_key) if settings.serper_api_key else None
-        # The provider API key is read by LiteLLM from its environment variable; it is not passed here.
+        # The key is passed per call, never written to os.environ, so concurrent web users cannot
+        # see each other's keys. Verified: a bogus key is rejected by the provider, not ignored.
         # is_litellm=True forces the LiteLLM route. Without it, CrewAI 1.15 sends "mistral/..."
         # through its native-provider layer, which resolves the wrong provider (verified in this repo).
-        self._llm = LLM(
-            model=settings.llm_identifier,
-            is_litellm=True,
-            temperature=LLM_TEMPERATURE,
-            timeout=LLM_TIMEOUT_SECONDS,
-        )
+        llm_kwargs = {
+            "model": settings.llm_identifier,
+            "is_litellm": True,
+            "temperature": LLM_TEMPERATURE,
+            "timeout": LLM_TIMEOUT_SECONDS,
+        }
+        if settings.llm_api_key:
+            llm_kwargs["api_key"] = settings.llm_api_key
+        self._llm = LLM(**llm_kwargs)
 
     # ----- internal helpers -------------------------------------------------------------
 

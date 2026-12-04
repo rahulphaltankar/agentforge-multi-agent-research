@@ -32,6 +32,7 @@ from agentforge.models import (
 )
 from agentforge.reporting import render_report
 from agentforge.tools.search import SearchError
+from agentforge.utils.redact import redact
 from agentforge.utils.run_log import RunLog
 
 
@@ -60,6 +61,7 @@ class RunConfig:
     run_dir: Path
     mode: str
     provider_label: str
+    secrets: tuple[str, ...] = ()  # redacted from every log, status file and halt reason
 
 
 class ResearchFlow(Flow[ResearchState]):
@@ -70,7 +72,7 @@ class ResearchFlow(Flow[ResearchState]):
     def configure(self, executor: ResearchExecutor, run: RunConfig) -> None:
         self._executor = executor
         self._run = run
-        self._log = RunLog(run.run_dir / "events.jsonl")
+        self._log = RunLog(run.run_dir / "events.jsonl", secrets=run.secrets)
 
     # ----- planning -----------------------------------------------------------------
 
@@ -310,7 +312,7 @@ class ResearchFlow(Flow[ResearchState]):
 
     def _halt(self, reason: str) -> str:
         self.state.status = "failed"
-        self.state.halt_reason = reason
+        self.state.halt_reason = redact(reason, self._run.secrets)
         return "halt"
 
     def write_status(self) -> None:

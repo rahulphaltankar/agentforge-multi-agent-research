@@ -1,0 +1,3 @@
+# Used when this folder is copied into a Hugging Face Space repository.
+# Before publishing, replace COMMIT_SHA with the exact commit to deploy, so the Space cannot change under you.
+agentforge @ git+https://github.com/rahulphaltankar/agentforge-multi-agent-research.git@COMMIT_SHA

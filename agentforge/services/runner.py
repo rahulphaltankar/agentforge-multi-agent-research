@@ -80,7 +80,12 @@ def run_research(
     question = validate_question(question)
     executor = build_executor(mode, settings)
     run_dir = make_run_dir(output_root or settings.output_dir, question)
-    run = RunConfig(run_dir=run_dir, mode=mode, provider_label=executor.provider_label)
+    run = RunConfig(
+        run_dir=run_dir,
+        mode=mode,
+        provider_label=executor.provider_label,
+        secrets=tuple(settings.secrets()),
+    )
 
     flow = ResearchFlow()
     flow.configure(executor, run)

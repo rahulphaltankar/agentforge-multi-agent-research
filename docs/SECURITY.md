@@ -25,6 +25,16 @@
 - Setup and run scripts never change PowerShell execution policy. Scripts run with a per-process `-ExecutionPolicy Bypass`.
 - No script runs destructive commands such as recursive deletion without an explicit path under the project.
 
+## Web app key handling (bring your own keys)
+
+- A visitor's keys are passed to one research run and kept in memory for that run only.
+- Keys are never placed in `os.environ`, so simultaneous visitors cannot see each other's keys. A test checks this.
+- Keys are never written to a file, a log or a status record. Every log line, saved file and error message passes through a redactor that removes the run's own key values. A test checks a provider error that echoes a key.
+- The run folder is deleted when the run ends; the report is kept only in the visitor's browser session.
+- The server operator can see keys in memory while a run is active. This is stated in the app and in the README. Visitors should use keys they can revoke, and revoke them after use if unsure.
+- No visitor data is stored. The app keeps no database.
+- Live runs are limited to two at a time so one busy period cannot exhaust shared resources. Per-visitor rate limits are not implemented (see PROJECT_STATUS.md).
+
 ## Reporting a problem
 
 Open an issue on the repository. Do not include API keys or live research output in the issue.

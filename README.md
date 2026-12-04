@@ -17,6 +17,19 @@ A single LLM prompt that "writes a research article" produces fluent text with u
 - Structured run logs (`events.jsonl`) and a run status file (`run_status.json`) for every run.
 - Windows PowerShell scripts for setup, demo, live research and tests.
 
+## Use it in your browser (no coding needed)
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\setup.ps1
+.\.venv\Scripts\python.exe -m agentforge web
+```
+
+Then open the address it prints (usually http://localhost:8501).
+
+- **Try the demo** first: it needs no keys and uses made-up example data.
+- **Run live research** with your own keys: a free Gemini API key and a free Serper key for web search. The app walks you through getting both.
+- Your keys are used only for the run you start, are held in memory, are never saved to disk or logs, and are removed from the run folder when it finishes.
+
 ## Architecture
 
 ```mermaid

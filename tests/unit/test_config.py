@@ -58,8 +58,12 @@ def test_live_configuration_requires_provider_key(clean_env):
 
 
 def test_live_configuration_passes_when_complete(clean_env):
-    clean_env.setenv("MISTRAL_API_KEY", "placeholder-for-test")
-    settings = Settings(provider="mistral", model="mistral-small-latest", serper_api_key="x")
+    settings = Settings(
+        provider="mistral",
+        model="mistral-small-latest",
+        serper_api_key="x" * 20,
+        llm_api_key="placeholder-for-test-value",
+    )
     require_live_configuration(settings)  # no exception
 
 
