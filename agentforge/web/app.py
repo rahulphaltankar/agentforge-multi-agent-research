@@ -40,7 +40,7 @@ st.set_page_config(page_title="Shodh-Research", page_icon="🔎", layout="wide")
 
 st.title("Shodh-Research: AI research assistant")
 st.write(
-    "Type a question. AgentForge splits it into parts, sends specialist AI agents to search the "
+    "Type a question. Shodh-Research splits it into parts, sends specialist AI agents to search the "
     "web, checks each claim against the sources it found, and writes a report with a list of "
     "references. Claims without a source are marked, and gaps in the evidence are listed."
 )
