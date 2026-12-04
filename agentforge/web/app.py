@@ -5,9 +5,18 @@ Run locally, or deploy as a Streamlit app. Visitors bring their own API keys for
 
 from __future__ import annotations
 
-import streamlit as st
+import sys
+from pathlib import Path
 
-from agentforge.services.runner import DEMO_QUESTION
+# Prefer the copy of agentforge in this checkout over any installed copy. A hosted deployment can
+# otherwise import an older installed package and fail on names that exist only in this checkout.
+_REPO_ROOT = str(Path(__file__).resolve().parents[2])
+if _REPO_ROOT not in sys.path:
+    sys.path.insert(0, _REPO_ROOT)
+
+import streamlit as st  # noqa: E402
+
+from agentforge.services.runner import DEMO_QUESTION  # noqa: E402
 from agentforge.web.logic import (
     ALLOWED_MODELS,
     DEFAULT_DEPTH,
