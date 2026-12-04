@@ -251,6 +251,10 @@ class ResearchFlow(Flow[ResearchState]):
             "Review gate " + ("PASSED" if gate.passed else "FAILED"),
             findings=len(review.findings),
             failures=gate.failures,
+            review_findings=[
+                f"{f.id} ({f.severity}, {'addressed' if f.addressed else 'open'}): {f.summary}"
+                for f in review.findings
+            ],
         )
         return review
 
