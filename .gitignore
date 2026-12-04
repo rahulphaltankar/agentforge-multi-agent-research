@@ -1,0 +1,32 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+
+# Generated research outputs (may contain sensitive research content).
+# Only the one synthetic demo sample is committed; live runs and logs stay local.
+output/*
+!output/.gitkeep
+!output/demo/
+output/demo/*
+!output/demo/20261204-170748-analyse-the-commercial-opportunities-technical-a/
+!output/demo/20261204-170748-analyse-the-commercial-opportunities-technical-a/*
+output/live/
+*.log
+logs/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

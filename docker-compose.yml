@@ -1,0 +1,10 @@
+# UNVERIFIED: not tested with Docker on the development machine. See docs/DECISIONS.md (D8).
+# Keys come from .env at runtime; nothing is baked into the image.
+services:
+  agentforge:
+    build: .
+    env_file:
+      - .env
+    volumes:
+      - ./output:/app/output
+    command: ["demo", "--output", "output/demo"]

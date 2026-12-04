@@ -1,0 +1,156 @@
+{
+  "_notice": "SYNTHETIC DEMO FIXTURE. Every source URL is under example.com and every claim is hand-written test data. This is not live research and must never be cited as evidence.",
+  "plan": {
+    "question": "Analyse the commercial opportunities, technical architecture, competitive landscape, market risks and regulatory implications of building an AI-native cybersecurity startup in Europe.",
+    "objectives": [
+      {"id": "O1", "text": "Size and characterise the commercial opportunity for AI-native security products in Europe."},
+      {"id": "O2", "text": "Identify a credible technical architecture and its operational dependencies."},
+      {"id": "O3", "text": "Map the competitive landscape and the gaps a new entrant could address."},
+      {"id": "O4", "text": "Identify the regulatory obligations and the points of legal uncertainty."}
+    ],
+    "workstreams": [
+      {"agent": "market_research", "objective_ids": ["O1"], "questions": ["What is the demand for AI-driven security tooling among European SMEs?", "Which adoption barriers are documented?"]},
+      {"agent": "technical_research", "objective_ids": ["O2"], "questions": ["Which architectures are used for AI-driven threat detection?", "What are the operational challenges?"]},
+      {"agent": "regulatory_research", "objective_ids": ["O4"], "questions": ["Which primary regulatory texts govern AI systems and security incident reporting in the EU?"]},
+      {"agent": "competitive_intelligence", "objective_ids": ["O3"], "questions": ["Which vendors offer AI-native security products in Europe, and what do they publicly document?"]}
+    ],
+    "report_sections": ["Executive Summary", "Market Analysis", "Technical Analysis", "Regulatory Analysis", "Competitive Landscape", "Risks and Constraints", "Strategic Recommendations", "Conclusion"]
+  },
+  "agents": {
+    "market_research": {
+      "rounds": [
+        {
+          "summary": "Fixture market findings.",
+          "sources": [
+            {"url": "https://example.com/demo/market/sme-security-survey", "title": "[SYNTHETIC] SME security tooling survey", "classification": "reputable_secondary"},
+            {"url": "https://example.com/demo/market/adoption-barriers", "title": "[SYNTHETIC] Adoption barriers commentary", "classification": "industry_commentary"}
+          ],
+          "findings": [
+            {"id": "F01", "kind": "fact", "claim": "[SYNTHETIC] The fixture survey reports that most surveyed SMEs cite staff skills as the main barrier to adopting AI security tooling.", "source_refs": ["https://example.com/demo/market/sme-security-survey"]},
+            {"id": "F02", "kind": "interpretation", "claim": "[SYNTHETIC] Skills, rather than budget, may be the binding constraint for a managed AI security offer.", "source_refs": ["https://example.com/demo/market/adoption-barriers"]}
+          ]
+        }
+      ]
+    },
+    "technical_research": {
+      "rounds": [
+        {
+          "summary": "Fixture technical findings.",
+          "sources": [
+            {"url": "https://example.com/demo/tech/detection-architecture", "title": "[SYNTHETIC] Detection pipeline architecture", "classification": "primary"},
+            {"url": "https://example.com/demo/tech/ops-challenges", "title": "[SYNTHETIC] Operational challenges note", "classification": "reputable_secondary"}
+          ],
+          "findings": [
+            {"id": "F03", "kind": "fact", "claim": "[SYNTHETIC] The fixture architecture document describes a pipeline of telemetry ingestion, model scoring and analyst review.", "source_refs": ["https://example.com/demo/tech/detection-architecture"]},
+            {"id": "F04", "kind": "fact", "claim": "[SYNTHETIC] The fixture operations note lists false-positive triage as a recurring operational cost.", "source_refs": ["https://example.com/demo/tech/ops-challenges"]}
+          ]
+        }
+      ]
+    },
+    "regulatory_research": {
+      "rounds": [
+        {
+          "summary": "Fixture regulatory findings, round 1: only secondary commentary was found.",
+          "sources": [
+            {"url": "https://example.com/demo/reg/commentary", "title": "[SYNTHETIC] Regulatory commentary blog", "classification": "industry_commentary"}
+          ],
+          "findings": [
+            {"id": "F05", "kind": "interpretation", "claim": "[SYNTHETIC] Commentary suggests AI security products may fall under incident-reporting duties; the primary text was not retrieved.", "source_refs": ["https://example.com/demo/reg/commentary"]}
+          ]
+        },
+        {
+          "summary": "Fixture regulatory findings, round 2: targeted search located a primary text.",
+          "sources": [
+            {"url": "https://example.com/demo/reg/primary-text", "title": "[SYNTHETIC] Primary regulatory text (fixture)", "classification": "primary"}
+          ],
+          "findings": [
+            {"id": "F06", "kind": "fact", "claim": "[SYNTHETIC] The fixture primary text contains an incident-notification clause applicable to covered entities.", "source_refs": ["https://example.com/demo/reg/primary-text"]}
+          ]
+        }
+      ]
+    },
+    "competitive_intelligence": {
+      "rounds": [
+        {
+          "summary": "Fixture competitor findings.",
+          "sources": [
+            {"url": "https://example.com/demo/comp/vendor-a", "title": "[SYNTHETIC] Vendor A product page", "classification": "primary"},
+            {"url": "https://example.com/demo/comp/vendor-b-review", "title": "[SYNTHETIC] Vendor B analyst review", "classification": "reputable_secondary"}
+          ],
+          "findings": [
+            {"id": "F07", "kind": "fact", "claim": "[SYNTHETIC] Vendor A's fixture product page documents an AI triage feature.", "source_refs": ["https://example.com/demo/comp/vendor-a"]},
+            {"id": "F08", "kind": "fact", "claim": "[SYNTHETIC] The fixture analyst review describes Vendor B as focused on endpoint detection.", "source_refs": ["https://example.com/demo/comp/vendor-b-review"]}
+          ]
+        }
+      ]
+    }
+  },
+  "evidence": {
+    "round_1_gaps": ["No primary regulatory text was retrieved; regulatory obligations remain unverified."],
+    "round_2_gaps": []
+  },
+  "synthesis": [
+    {
+      "sections": [
+        {"heading": "Executive Summary", "claims": [
+          {"text": "[SYNTHETIC] The fixture evidence suggests skills are the main adoption barrier.", "kind": "interpretation", "source_ids": []},
+          {"text": "[SYNTHETIC] A pipeline with analyst review is the documented architecture.", "kind": "fact", "source_refs": ["https://example.com/demo/tech/detection-architecture"]}
+        ]},
+        {"heading": "Market Analysis", "claims": [
+          {"text": "[SYNTHETIC] Staff skills are the most cited barrier in the fixture survey.", "kind": "fact", "source_refs": ["https://example.com/demo/market/sme-security-survey"]}
+        ]},
+        {"heading": "Regulatory Analysis", "claims": [
+          {"text": "[SYNTHETIC] Incident-notification clauses may apply to covered entities.", "kind": "fact", "source_refs": []}
+        ]}
+      ]
+    },
+    {
+      "sections": [
+        {"heading": "Executive Summary", "claims": [
+          {"text": "[SYNTHETIC] The fixture evidence suggests skills are the main adoption barrier.", "kind": "interpretation", "source_refs": []},
+          {"text": "[SYNTHETIC] A pipeline with analyst review is the documented architecture.", "kind": "fact", "source_refs": ["https://example.com/demo/tech/detection-architecture"]}
+        ]},
+        {"heading": "Market Analysis", "claims": [
+          {"text": "[SYNTHETIC] Staff skills are the most cited barrier in the fixture survey.", "kind": "fact", "source_refs": ["https://example.com/demo/market/sme-security-survey"]}
+        ]},
+        {"heading": "Technical Analysis", "claims": [
+          {"text": "[SYNTHETIC] Telemetry ingestion, model scoring and analyst review form the documented pipeline.", "kind": "fact", "source_refs": ["https://example.com/demo/tech/detection-architecture"]},
+          {"text": "[SYNTHETIC] False-positive triage is a recurring operational cost.", "kind": "fact", "source_refs": ["https://example.com/demo/tech/ops-challenges"]}
+        ]},
+        {"heading": "Regulatory Analysis", "claims": [
+          {"text": "[SYNTHETIC] The fixture primary text contains an incident-notification clause for covered entities.", "kind": "fact", "source_refs": ["https://example.com/demo/reg/primary-text"]},
+          {"text": "[SYNTHETIC] Whether a given startup is a covered entity is an open question requiring legal advice.", "kind": "unknown", "source_refs": []}
+        ]},
+        {"heading": "Competitive Landscape", "claims": [
+          {"text": "[SYNTHETIC] Vendor A documents an AI triage feature; Vendor B focuses on endpoint detection.", "kind": "fact", "source_refs": ["https://example.com/demo/comp/vendor-a", "https://example.com/demo/comp/vendor-b-review"]}
+        ]},
+        {"heading": "Risks and Constraints", "claims": [
+          {"text": "[SYNTHETIC] Regulatory scope is unresolved for some product types.", "kind": "unknown", "source_refs": []},
+          {"text": "[SYNTHETIC] Staff skills may constrain delivery capacity.", "kind": "interpretation", "source_refs": ["https://example.com/demo/market/sme-security-survey"]}
+        ]},
+        {"heading": "Strategic Recommendations", "claims": [
+          {"text": "[SYNTHETIC] Consider a managed offer that addresses the skills barrier; test this with interviews before committing capital.", "kind": "recommendation", "source_refs": []}
+        ]},
+        {"heading": "Conclusion", "claims": [
+          {"text": "[SYNTHETIC] The fixture evidence supports further validation rather than a launch decision.", "kind": "interpretation", "source_refs": []}
+        ]}
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "answers_question": false,
+      "findings": [
+        {"id": "R01", "severity": "high", "summary": "[SYNTHETIC] Regulatory analysis asserts an obligation without a primary source.", "recommended_correction": "Cite the primary text or label the claim as unverified.", "addressed": false},
+        {"id": "R02", "severity": "medium", "summary": "[SYNTHETIC] Financial and cost scope is not discussed.", "recommended_correction": "Add an explicit scope note.", "addressed": false}
+      ]
+    },
+    {
+      "answers_question": true,
+      "findings": [
+        {"id": "R01", "severity": "high", "summary": "[SYNTHETIC] Regulatory analysis asserts an obligation without a primary source.", "recommended_correction": "Primary text now cited.", "addressed": true},
+        {"id": "R02", "severity": "medium", "summary": "[SYNTHETIC] Financial and cost scope is not discussed.", "recommended_correction": "Scope note added in methodology.", "addressed": true}
+      ]
+    }
+  ]
+}

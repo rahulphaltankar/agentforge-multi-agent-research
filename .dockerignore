@@ -1,0 +1,10 @@
+.venv
+.env
+.env.*
+!.env.example
+output/live
+output_live_run.log
+**/__pycache__
+.pytest_cache
+.ruff_cache
+.git

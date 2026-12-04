@@ -1,0 +1,10 @@
+{
+  "status": "completed",
+  "mode": "demo",
+  "provider": "none (synthetic fixtures)",
+  "research_rounds": 2,
+  "revision_rounds": 2,
+  "report_path": "output\\demo\\20261204-170748-analyse-the-commercial-opportunities-technical-a\\report.md",
+  "halt_reason": null,
+  "sources": 8
+}
