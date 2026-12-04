@@ -13,6 +13,10 @@ from pathlib import Path
 _REPO_ROOT = str(Path(__file__).resolve().parents[2])
 if _REPO_ROOT not in sys.path:
     sys.path.insert(0, _REPO_ROOT)
+# A hosted server can keep an older agentforge already imported across redeploys; drop it so the
+# checkout's modules load instead.
+for _name in [m for m in list(sys.modules) if m == "agentforge" or m.startswith("agentforge.")]:
+    del sys.modules[_name]
 
 import streamlit as st  # noqa: E402
 
