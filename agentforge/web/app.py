@@ -10,19 +10,22 @@ import streamlit as st
 from agentforge.services.runner import DEMO_QUESTION
 from agentforge.web.logic import (
     ALLOWED_MODELS,
+    DEFAULT_DEPTH,
     DEFAULT_MODEL,
     WebRequest,
     run_web_request,
 )
+
+DEPTH_OPTIONS = ["quick", "standard", "deep"]
 
 EXAMPLE_QUESTION = (
     "What are the commercial opportunities, technical architecture, competitive landscape, "
     "market risks and regulatory implications of an AI-native cybersecurity startup in Europe?"
 )
 
-st.set_page_config(page_title="AgentForge research", page_icon="🔎", layout="wide")
+st.set_page_config(page_title="Shodh-Research", page_icon="🔎", layout="wide")
 
-st.title("AgentForge: AI research assistant")
+st.title("Shodh-Research: AI research assistant")
 st.write(
     "Type a question. AgentForge splits it into parts, sends specialist AI agents to search the "
     "web, checks each claim against the sources it found, and writes a report with a list of "
@@ -61,7 +64,13 @@ if mode == "demo":
         "research. Use it to see how the report looks."
     )
     question = st.text_area("Research question", value=DEMO_QUESTION, height=100)
-    depth = st.radio("Depth", ["quick", "standard", "deep"], index=0, horizontal=True)
+    depth = st.radio(
+        "Depth",
+        DEPTH_OPTIONS,
+        index=DEPTH_OPTIONS.index(DEFAULT_DEPTH),
+        horizontal=True,
+        help="quick: 1 research round (fastest). standard: 2 rounds. deep: 3 rounds (slowest).",
+    )
     gemini_key = serper_key = ""
     model = DEFAULT_MODEL
 else:
@@ -79,8 +88,8 @@ else:
         serper_key = st.text_input("Serper API key", type="password")
         depth = st.radio(
             "Depth",
-            ["quick", "standard", "deep"],
-            index=1,
+            DEPTH_OPTIONS,
+            index=DEPTH_OPTIONS.index(DEFAULT_DEPTH),
             horizontal=True,
             help="quick: 1 research round (fastest). standard: 2 rounds. deep: 3 rounds (slowest).",
         )

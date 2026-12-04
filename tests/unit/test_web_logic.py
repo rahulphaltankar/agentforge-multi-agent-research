@@ -75,6 +75,15 @@ def test_concurrency_limit_is_bounded():
     assert logic.MAX_CONCURRENT_LIVE_RUNS == 2
 
 
+def test_demo_completes_at_the_default_depth_the_app_shows():
+    # Regression: the demo once shipped with a depth that could not pass its own gate.
+    assert logic.DEFAULT_DEPTH in logic.DEPTH_ROUNDS
+    result = run_web_request(
+        WebRequest(mode="demo", question=GOOD_QUESTION, depth=logic.DEFAULT_DEPTH)
+    )
+    assert result.status == "completed", result.halt_reason
+
+
 def test_demo_run_returns_labelled_report_and_deletes_run_folder(tmp_path, monkeypatch):
     monkeypatch.setattr(logic.tempfile, "mkdtemp", lambda prefix: str(tmp_path / "work"))
     result = run_web_request(WebRequest(mode="demo", question=GOOD_QUESTION))

@@ -21,6 +21,8 @@ from agentforge.utils.redact import redact
 # Models offered in the web app. Each was checked with a live call before listing.
 ALLOWED_MODELS: tuple[str, ...] = ("gemini-3.1-flash-lite", "gemma-4-26b-a4b-it")
 DEFAULT_MODEL = "gemini-3.1-flash-lite"
+# The demo needs two research rounds to pass its evidence gate, so "standard" is the default.
+DEFAULT_DEPTH = "standard"
 
 MIN_GEMINI_KEY_LENGTH = 20
 MIN_SERPER_KEY_LENGTH = 16
@@ -34,7 +36,7 @@ _live_slots = threading.BoundedSemaphore(MAX_CONCURRENT_LIVE_RUNS)
 class WebRequest:
     mode: str  # "demo" or "live"
     question: str
-    depth: str = "standard"
+    depth: str = DEFAULT_DEPTH
     model: str = DEFAULT_MODEL
     gemini_key: str = field(default="", repr=False)
     serper_key: str = field(default="", repr=False)
