@@ -18,9 +18,10 @@ Last updated: 2026-12-04. Evidence is listed per item. Anything not listed as ve
 | 9 | Tests and lint | Done | 64 pytest tests pass; ruff check and ruff format --check pass |
 | 10 | Demo | Done | `python -m agentforge demo` completes (synthetic data) |
 | 10 | Live research | Done, one run | Sample question, `--depth standard`: report written; see below |
-| 11 | README, docs, Docker | Not started | Docker Desktop engine not running |
-| 12 | Security audit | Partial | Secret scan not yet run |
-| 13 | GitHub publication | Not started | Waiting on README and docs |
+| 11 | README, docs, scripts | Done | README, `docs/`, `scripts/`, `CLAUDE.md`, `LICENSE`, `CHANGELOG.md` |
+| 11 | Docker | Written, not verified | Docker Desktop engine not running; see `docs/DECISIONS.md` D8 |
+| 12 | Security audit | Done (scan) | Scan found 0 secret values and 0 key-shaped strings; one personal detail (the repo URL) is intentional |
+| 13 | GitHub publication | Done | Public repository `rahulphaltankar/agentforge-multi-agent-research`; remote `main` matches the local commit; `.env` not in the remote tree |
 
 ## Live run (verified)
 
